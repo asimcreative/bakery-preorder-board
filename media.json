@@ -1,0 +1,341 @@
+{
+  "shots": [
+    {
+      "file": "1-order.png",
+      "caption": "Customers pick cakes and bakes on their phone",
+      "device": "phone",
+      "path": "demo/#/shop",
+      "steps": [
+        {
+          "click": "[data-add=\"brownies\"]"
+        },
+        {
+          "click": "[data-inc=\"brownies\"]"
+        },
+        {
+          "eval": "window.scrollTo(0, 0)"
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "file": "2-cake-options.png",
+      "caption": "Choose the size and add writing for the top of the cake",
+      "device": "phone",
+      "path": "demo/#/shop",
+      "steps": [
+        {
+          "click": "[data-add=\"choc-fudge\"]"
+        },
+        {
+          "click": "#opt-dialog input[value=\"2 lb\"]"
+        },
+        {
+          "fill": [
+            "#opt-writing",
+            "Happy Birthday Hamza"
+          ]
+        },
+        {
+          "wait": 300
+        }
+      ]
+    },
+    {
+      "file": "3-pickup-slot.png",
+      "caption": "Pick a pickup day and a free time slot",
+      "device": "phone",
+      "path": "demo/#/shop",
+      "steps": [
+        {
+          "click": "[data-add=\"choc-fudge\"]"
+        },
+        {
+          "click": "#opt-dialog input[value=\"2 lb\"]"
+        },
+        {
+          "fill": [
+            "#opt-writing",
+            "Happy Birthday Hamza"
+          ]
+        },
+        {
+          "click": "#opt-add"
+        },
+        {
+          "click": "[data-add=\"patties\"]"
+        },
+        {
+          "click": "#open-cart"
+        },
+        {
+          "click": "[data-slot=\"16:00\"]"
+        },
+        {
+          "eval": "document.querySelector('#h-day').scrollIntoView({ block: 'start' }); window.scrollBy(0, -12)"
+        },
+        {
+          "wait": 3400
+        }
+      ]
+    },
+    {
+      "file": "4-orders.png",
+      "caption": "Staff search, filter and edit every pre-order",
+      "device": "desktop",
+      "path": "demo/#/orders",
+      "steps": []
+    },
+    {
+      "file": "5-bake-list.png",
+      "caption": "The bake list adds up each day's orders, with every cake's writing",
+      "device": "desktop",
+      "path": "demo/#/bake?in=1",
+      "steps": [
+        {
+          "click": "[data-bake] >> nth=0"
+        },
+        {
+          "click": "[data-bake] >> nth=2"
+        },
+        {
+          "wait": 3600
+        }
+      ]
+    },
+    {
+      "file": "6-pickup.png",
+      "caption": "The pickup board shows what is ready and the balance to take",
+      "device": "desktop",
+      "path": "demo/#/pickup",
+      "steps": []
+    },
+    {
+      "file": "7-report.png",
+      "caption": "The owner sees sales, best sellers and the week ahead",
+      "device": "desktop",
+      "path": "demo/#/report",
+      "steps": []
+    },
+    {
+      "file": "8-products.png",
+      "caption": "Edit products and prices, pause an item and set pickup slots",
+      "device": "desktop",
+      "path": "demo/#/products",
+      "steps": [
+        {
+          "click": "[data-avail=\"coffee\"]"
+        },
+        {
+          "wait": 3600
+        }
+      ]
+    }
+  ],
+  "social": "1-order.png",
+  "video": {
+    "title": "Bakery Pre-order Board",
+    "subtitle": "Customers pre-order cakes for a pickup time. The bakers and the counter see it at once.",
+    "scenes": [
+      {
+        "caption": "Order a cake from your phone",
+        "device": "phone",
+        "path": "demo/#/shop",
+        "steps": [
+          {
+            "scroll": 200,
+            "after": 900
+          },
+          {
+            "click": "[data-add=\"choc-fudge\"]",
+            "after": 1000
+          },
+          {
+            "click": "#opt-dialog input[value=\"2 lb\"]",
+            "after": 800
+          },
+          {
+            "type": [
+              "#opt-writing",
+              "Happy Birthday Hamza"
+            ],
+            "after": 700
+          },
+          {
+            "click": "#opt-add",
+            "after": 900
+          },
+          {
+            "click": "[data-add=\"patties\"]",
+            "after": 900
+          }
+        ],
+        "hold": 900
+      },
+      {
+        "caption": "Book a slot, the bakers see it",
+        "panes": [
+          {
+            "id": "cust",
+            "device": "phone",
+            "path": "demo/#/shop?step=checkout",
+            "label": "Customer phone"
+          },
+          {
+            "id": "bake",
+            "device": "tablet",
+            "path": "demo/#/bake?in=1",
+            "label": "Bake list, tomorrow"
+          }
+        ],
+        "steps": [
+          {
+            "frame": "cust",
+            "click": "[data-slot=\"16:00\"]",
+            "after": 900
+          },
+          {
+            "frame": "cust",
+            "type": [
+              "#c-name",
+              "Mehwish Anjum"
+            ],
+            "after": 400
+          },
+          {
+            "frame": "cust",
+            "type": [
+              "#c-phone",
+              "0300-0000123"
+            ],
+            "after": 600
+          },
+          {
+            "frame": "cust",
+            "click": "#place-order",
+            "after": 600
+          },
+          {
+            "frame": "bake",
+            "wait": 1400
+          }
+        ],
+        "hold": 900
+      },
+      {
+        "caption": "Bakers start the order",
+        "keep": true,
+        "steps": [
+          {
+            "frame": "bake",
+            "click": "[data-bake] >> nth=0",
+            "after": 900
+          },
+          {
+            "frame": "bake",
+            "click": ".tl-item:has-text(\"Mehwish\") [data-start]",
+            "after": 1600
+          }
+        ],
+        "hold": 900
+      },
+      {
+        "caption": "Mark it ready, the customer sees it",
+        "panes": [
+          {
+            "id": "track",
+            "device": "phone",
+            "path": "demo/#/shop?track=1041",
+            "label": "Customer phone"
+          },
+          {
+            "id": "counter",
+            "device": "tablet",
+            "path": "demo/#/pickup",
+            "label": "Pickup counter"
+          }
+        ],
+        "steps": [
+          {
+            "frame": "track",
+            "wait": 800
+          },
+          {
+            "frame": "counter",
+            "click": "[data-ready=\"1041\"]",
+            "after": 1800
+          }
+        ],
+        "hold": 900
+      },
+      {
+        "caption": "Take the balance and hand over",
+        "keep": true,
+        "steps": [
+          {
+            "frame": "counter",
+            "click": "[data-collect=\"1041\"]",
+            "after": 1500
+          },
+          {
+            "frame": "counter",
+            "click": "#pay-cash",
+            "after": 1600
+          }
+        ],
+        "hold": 900
+      },
+      {
+        "caption": "See sales and the week ahead",
+        "device": "desktop",
+        "path": "demo/#/report",
+        "steps": [
+          {
+            "wait": 800
+          },
+          {
+            "hover": ".bar-col >> nth=-2",
+            "after": 1300
+          },
+          {
+            "scroll": 420,
+            "after": 1500
+          }
+        ],
+        "hold": 900
+      },
+      {
+        "caption": "Pause an item in one tap",
+        "panes": [
+          {
+            "id": "owner",
+            "device": "tablet",
+            "path": "demo/#/products",
+            "label": "Products screen"
+          },
+          {
+            "id": "shop",
+            "device": "phone",
+            "path": "demo/#/shop",
+            "label": "Customer phone"
+          }
+        ],
+        "steps": [
+          {
+            "frame": "shop",
+            "scroll": 260,
+            "after": 900
+          },
+          {
+            "frame": "owner",
+            "click": "[data-avail=\"red-velvet\"]",
+            "after": 1800
+          }
+        ],
+        "hold": 900
+      }
+    ]
+  }
+}

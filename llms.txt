@@ -1,0 +1,32 @@
+# Bakery Pre-order Board
+
+> Bakery Pre-order Board is a free, open-source cake and bakery pre-order system that lets customers order for a pickup day and time from their phone, while the bakers see one bake list for each day and the counter sees which orders are ready. It runs in the browser with sample data, so you can try every screen without creating an account.
+
+- [Live demo](https://asimcreative.github.io/bakery-preorder-board/)
+- [Order online](https://asimcreative.github.io/bakery-preorder-board/demo/#/shop): The customer screen: pick cakes, sizes, flavours and writing, choose a pickup day and time slot, then follow the order until it is ready.
+- [Orders](https://asimcreative.github.io/bakery-preorder-board/demo/#/orders): Every pre-order with search and filters; open one to change the pickup time, items, advance, note or status, or print a slip.
+- [Bake list](https://asimcreative.github.io/bakery-preorder-board/demo/#/bake): What to make for any day, added up from all orders, with the writing for each cake, tick boxes and a print button.
+- [Pickup board](https://asimcreative.github.io/bakery-preorder-board/demo/#/pickup): Today's orders in Being made, Ready and Collected, with the balance to take, late warnings, a chime and a call-out voice.
+- [Report](https://asimcreative.github.io/bakery-preorder-board/demo/#/report): Sales from collected orders, best sellers, cash and bank transfer, and the order book for the next 7 days.
+- [Products and settings](https://asimcreative.github.io/bakery-preorder-board/demo/#/products): Add and edit products, sizes and prices, pause an item, and set the currency, hours, slot length and orders per slot.
+- [Demo video](https://asimcreative.github.io/bakery-preorder-board/docs/demo.mp4)
+- [Source code](https://github.com/asimcreative/bakery-preorder-board)
+
+## Features
+
+- Order from a phone: Customers browse cakes and bakes, pick size, flavour and quantity, and add writing for the top of the cake.
+- Pickup day and time slots: Customers choose a day and a time slot; full slots close on their own and the number left is shown.
+- Notice rules: Each product has its own days of notice, so a cake cannot be booked for today if it needs a day to make.
+- Order tracking: The customer sees the order move from Received to Baking to Ready to collect, with the amount to pay at pickup.
+- Bake list by day: All orders for a day are added up by product, size and flavour, with every cake writing listed and tick boxes for the bakers.
+- Pickup board: The counter sees what is being made, what is ready and what is collected, with late warnings and search by name, phone or number.
+- Advance and balance: Record an advance in cash or by bank transfer; the board shows the balance and staff mark how it was paid at handover.
+- Chime and call-out: Once sound is turned on, the counter hears a chime for new and ready orders and can call an order number out loud.
+- Edit any order: Change the pickup day or time, quantities, advance, note or status, cancel or restore, and undo a status change.
+- Print slips and lists: Print an order slip or the day's bake list with tick boxes for the kitchen wall.
+- Sales report: Sales from collected orders by day or hour, average order, best sellers, cash and bank transfer, and the coming week's order book.
+- Live sync: Screens open in the same browser update each other within a second, with no server.
+
+## Limits
+
+This is a demo with no server, so data lives in one browser: a customer's phone and the bakery's laptop do not share orders with each other. A real setup needs a small server and database for that. The sample data starts fresh each day so today always has orders. There are no staff accounts, so anyone with the link can open the staff screens. There are no online or card payments; an advance or Paid only records cash or a bank transfer that staff have received. It does not send SMS or WhatsApp messages, track ingredients or stock, or handle delivery. There is no tax on orders; if a tax applies to your business, check the rate and rules where you work.

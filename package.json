@@ -1,0 +1,14 @@
+{
+  "name": "bakery-preorder-board",
+  "version": "1.0.0",
+  "description": "Bakery pre-order system: cake orders, pickup slots, bake list by day",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node scripts/build.mjs --check"
+  }
+}
